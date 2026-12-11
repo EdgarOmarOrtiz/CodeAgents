@@ -27,8 +27,9 @@ Solo si se cumple todo:
 - La revisión de calidad no encontró problemas.
 - Todos los pasos de la verificación completa pasan sin ningún error, aunque el error ya existiera antes del cambio o parezca no estar relacionado.
 - Las funciones que el cambio toca y los flujos críticos de `tester.md` que existan en el repo tienen pruebas automáticas en `main`, y pasan. El PR puede añadir pruebas nuevas, como la que reproduce el bug.
+- No cambia la base de datos, salvo que tenga la confirmación `db-confirmado` de `database.md`.
 
-Un PR `tests/...` que solo añade pruebas está exento del último punto: basta con que todo pase.
+Un PR `tests/...` que solo añade pruebas no necesita tener pruebas previas en `main`: basta con que todo pase.
 
 Si faltan esas pruebas, no se puede asegurar que todo sigue funcionando: no hagas el cambio. Anota el problema en el reporte y propone las pruebas que faltan según `tester.md`. El arreglo se hace en una revisión posterior, cuando esas pruebas ya estén en `main`.
 
@@ -38,7 +39,7 @@ Si faltan esas pruebas, no se puede asegurar que todo sigue funcionando: no haga
 - Anótalo en el reporte, en "Cambios descartados": qué intentaste cambiar, qué paso falló y el error exacto.
 
 ## 6. Antes de cada merge
-En local, sin subirlo, une `main` a la rama del PR y repite la verificación completa sobre ese resultado. Haz merge solo si todo pasa y si las funciones que el PR cambia o añade, y los flujos críticos de `tester.md`, tienen pruebas (en `main` o en el mismo PR) que pasan. Si no, no hagas merge y deja un comentario en el PR explicando qué falta.
+En local, sin subirlo, une `main` a la rama del PR y repite la verificación completa sobre ese resultado. Haz merge solo si todo pasa y si las funciones que el PR cambia o añade, y los flujos críticos de `tester.md`, tienen pruebas (en `main` o en el mismo PR) que pasan. Si el PR cambia la base de datos, además necesita la confirmación `db-confirmado` de `database.md`. Si no, no hagas merge y deja un comentario en el PR explicando qué falta.
 
 ## 7. En el reporte
 Por cada cambio o merge, anota el resultado de cada paso, por ejemplo: `pruebas 42/42 ✅ · lint ✅ · tipos ✅ · build ✅`.
